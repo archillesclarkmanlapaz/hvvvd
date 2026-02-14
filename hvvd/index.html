@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hi, my Andrei! Will you be my Valentine?
+           sorry late hehehehe
+    </title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffe6f2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            color: #d63384;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        #valentine-photo {
+            max-width: 300px; /* Adjust size as needed */
+            height: auto;
+            display: block;
+            margin: 20px auto; /* Centers horizontally and adds spacing */
+            border-radius: 10px; /* Optional: rounds corners for a cute look */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional: adds a subtle shadow */
+        }
+        .buttons {
+            display: flex;
+            gap: 20px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #yes {
+            background-color: #ff69b4;
+            color: white;
+        }
+        #yes:hover {
+            background-color: #ff1493;
+        }
+        #no {
+            background-color: #ffb3ba;
+            color: white;
+            position: relative;
+        }
+        #no:hover {
+            background-color: #ff6b9d;
+        }
+        #message {
+            margin-top: 20px;
+            font-size: 1.5em;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hi, my Andrei! Will you be my Valentine?
+        sorry late hehehehe
+    </h1>
+    <img src="oby.png" alt="Valentine Photo" id="valentine-photo">
+    <div class="buttons">
+        <button id="yes">yes, clark pogi</button>
+        <button id="no">no (click yes plssssss)</button>
+    </div>
+    <div id="message"></div>
+
+    <script>
+        const noButton = document.getElementById('no');
+        const yesButton = document.getElementById('yes');
+        const message = document.getElementById('message');
+
+        // Function to move the No button to a random position
+        function moveNoButton() {
+            const maxX = window.innerWidth - noButton.offsetWidth;
+            const maxY = window.innerHeight - noButton.offsetHeight;
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            noButton.style.position = 'absolute';
+            noButton.style.left = randomX + 'px';
+            noButton.style.top = randomY + 'px';
+        }
+
+        // Event listener for No button: move it infinitely on click
+        noButton.addEventListener('click', moveNoButton);
+
+        // Event listener for Yes button: show a sweet message
+        yesButton.addEventListener('click', () => {
+            message.textContent = "yehey! binondo tayo 4:00 pm, I love you!";
+            message.style.display = 'block';
+            noButton.style.display = 'none'; // Hide No button after Yes is clicked
+        });
+    </script>
+</body>
+</html>
